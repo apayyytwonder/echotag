@@ -3,143 +3,214 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EchoTag • BLE Controller</title>
+  <meta name="theme-color" content="#5C1F2E" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <title>EchoTag</title>
+
   <style>
     :root {
-      --bg-top: #0b1120;
-      --bg-bottom: #111827;
-      --card-bg: rgba(30, 41, 59, 0.88);
-      --card-border: rgba(148, 163, 184, 0.16);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --blue: #3b82f6;
-      --blue-hover: #2563eb;
-      --green: #22c55e;
-      --green-hover: #16a34a;
-      --red: #ef4444;
-      --red-hover: #dc2626;
+      --bg-cream: #EDE4D3;
+      --surface-light: #F8F3EA;
+      --burgundy: #5C1F2E;
+      --burgundy-dark: #3D121D;
+      --burgundy-soft: rgba(92, 31, 46, 0.12);
+      --ink-dark: #240B12;
+      --ink-muted: #6E4B53;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.18), transparent 55%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-      color: var(--text-main);
+      background-color: var(--bg-cream);
+      color: var(--ink-dark);
       min-height: 100vh;
-      margin: 0;
-      padding: 20px;
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
+      padding: 18px;
     }
 
-    .app-card {
+    .app-shell {
       width: 100%;
-      max-width: 410px;
-      background: var(--card-bg);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 26px 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      max-width: 395px;
+      background-color: var(--surface-light);
+      border-radius: 30px;
+      padding: 22px;
+      border: 2px solid var(--burgundy);
+      box-shadow: 0 14px 0 var(--burgundy);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .header {
+    .top-bar {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
+      align-items: center;
     }
 
-    .brand {
+    .brand-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(34, 197, 94, 0.2));
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
+    .brand-flower {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--burgundy);
+      box-shadow: 0 0 0 3px var(--burgundy-soft);
     }
 
-    .title {
+    .brand-title {
       font-size: 1.2rem;
-      font-weight: 700;
-      margin: 0;
-      letter-spacing: -0.01em;
-    }
-
-    .subtitle {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin: 2px 0 0;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--ink-dark);
     }
 
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      color: #cbd5e1;
-      white-space: nowrap;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #64748b;
+      background-color: var(--burgundy-soft);
+      color: var(--burgundy);
+      border: 1.5px solid rgba(92, 31, 46, 0.25);
+      transition: all 0.25s ease;
     }
 
     .status-pill.connected {
-      background: rgba(34, 197, 94, 0.14);
-      border-color: rgba(34, 197, 94, 0.35);
-      color: #86efac;
-    }
-
-    .status-pill.connected .dot {
-      background: var(--green);
-      box-shadow: 0 0 10px var(--green);
+      background-color: var(--burgundy);
+      color: var(--surface-light);
+      border-color: var(--burgundy);
     }
 
     .status-pill.ringing {
-      background: rgba(234, 179, 8, 0.16);
-      border-color: rgba(234, 179, 8, 0.45);
-      color: #fde047;
+      background-color: var(--burgundy-dark);
+      color: var(--surface-light);
+      border-color: var(--burgundy-dark);
     }
 
-    .status-pill.ringing .dot {
-      background: #facc15;
-      animation: pulse 0.9s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.55; }
-    }
-
-    .controls {
+    .hero-card {
+      background-color: var(--burgundy);
+      color: var(--surface-light);
+      border-radius: 24px;
+      padding: 20px 18px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      margin-top: 8px;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .radar-stage {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      background-color: rgba(248, 243, 234, 0.08);
+      border: 1.5px dashed rgba(248, 243, 234, 0.35);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: rgba(248, 243, 234, 0.28);
+      display: none;
+      animation: ripple 1.5s infinite ease-out;
+    }
+
+    @keyframes ripple {
+      0% {
+        transform: scale(0.75);
+        opacity: 0.9;
+      }
+      100% {
+        transform: scale(1.45);
+        opacity: 0;
+      }
+    }
+
+    .core-badge {
+      width: 76px;
+      height: 76px;
+      border-radius: 24px;
+      background-color: var(--surface-light);
+      color: var(--burgundy);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+      transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .core-badge.ringing {
+      background-color: var(--burgundy-dark);
+      color: var(--surface-light);
+      transform: scale(1.06);
+    }
+
+    .device-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .device-sub {
+      font-size: 0.82rem;
+      color: rgba(248, 243, 234, 0.84);
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mini-box {
+      background-color: var(--bg-cream);
+      border: 1.5px solid rgba(92, 31, 46, 0.2);
+      border-radius: 18px;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .mini-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .mini-val {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .controls-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .action-grid {
@@ -148,132 +219,158 @@
       gap: 10px;
     }
 
-    button {
-      border: none;
-      border-radius: 14px;
-      padding: 14px 16px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #fff;
+    .btn {
+      width: 100%;
+      border: 2px solid var(--burgundy);
+      border-radius: 18px;
+      padding: 14px 14px;
+      font-size: 0.94rem;
+      font-weight: 800;
       cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
-      display: inline-flex;
-      align-items: center;
+      display: flex;
       justify-content: center;
+      align-items: center;
       gap: 8px;
+      transition: transform 0.12s ease, background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
     }
 
-    button:active:not(:disabled) {
-      transform: scale(0.98);
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
     }
 
-    button:disabled {
-      opacity: 0.38;
+    .btn:disabled {
+      opacity: 0.4;
       cursor: not-allowed;
     }
 
     .btn-connect {
-      width: 100%;
-      background: var(--blue);
-    }
-
-    .btn-connect:hover:not(:disabled) {
-      background: var(--blue-hover);
+      background-color: var(--burgundy);
+      color: var(--surface-light);
+      box-shadow: 0 5px 0 var(--burgundy-dark);
     }
 
     .btn-connect.is-connected {
-      background: rgba(51, 65, 85, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      background-color: var(--bg-cream);
+      color: var(--burgundy);
+      box-shadow: 0 5px 0 var(--burgundy);
     }
 
     .btn-ring {
-      background: var(--green);
-    }
-
-    .btn-ring:hover:not(:disabled) {
-      background: var(--green-hover);
+      background-color: var(--burgundy);
+      color: var(--surface-light);
+      box-shadow: 0 5px 0 var(--burgundy-dark);
     }
 
     .btn-stop {
-      background: var(--red);
+      background-color: var(--surface-light);
+      color: var(--burgundy);
+      box-shadow: 0 5px 0 var(--burgundy);
     }
 
-    .btn-stop:hover:not(:disabled) {
-      background: var(--red-hover);
-    }
-
-    .options-row {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    .options-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.83rem;
-      color: var(--text-muted);
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding: 2px 2px;
     }
 
     .toggle-label {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       cursor: pointer;
       user-select: none;
     }
 
+    .toggle-label input {
+      accent-color: var(--burgundy);
+    }
+
     .log-box {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.1);
+      padding: 9px 12px;
+      border-radius: 14px;
+      background-color: var(--bg-cream);
+      border: 1.5px solid rgba(92, 31, 46, 0.2);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.76rem;
-      color: #cbd5e1;
-      line-height: 1.45;
+      font-size: 0.74rem;
+      color: var(--ink-dark);
+    }
+
+    .hint-text {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      line-height: 1.38;
     }
   </style>
 </head>
 <body>
-  <main class="app-card">
-    <div class="header">
-      <div class="brand">
-        <div class="icon-box">🔑</div>
-        <div>
-          <h1 class="title">Echotag</h1>
-          <p class="subtitle">ESP32-C3 • BLE Smart Tag</p>
+
+  <main class="app-shell">
+    <div class="top-bar">
+      <div class="brand-group">
+        <span class="brand-flower"></span>
+        <span class="brand-title">EchoTag</span>
+      </div>
+      <span id="statusBadge" class="status-pill">Terputus</span>
+    </div>
+
+    <section class="hero-card">
+      <div class="radar-stage">
+        <div id="radarPulse" class="pulse-ring"></div>
+        <div id="tagIconCircle" class="core-badge">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
         </div>
       </div>
-      <div id="statusPill" class="status-pill">
-        <span class="dot"></span>
-        <span id="statusText">Terputus</span>
+
+      <h1 id="deviceTitle" class="device-name">EchoTag Finder</h1>
+      <p id="deviceDesc" class="device-sub">Siap terhubung via Bluetooth</p>
+    </section>
+
+    <div class="meta-row">
+      <div class="mini-box">
+        <div class="mini-label">Koneksi</div>
+        <div id="connModeText" class="mini-val">BLE / GATT</div>
+      </div>
+      <div class="mini-box">
+        <div class="mini-label">Perangkat</div>
+        <div id="deviceInfo" class="mini-val">Belum tersambung</div>
       </div>
     </div>
 
-    <div class="controls">
-      <button id="btnConnect" class="btn-connect">
-        <span id="connectLabel">Hubungkan BLE</span>
+    <div class="controls-group">
+      <button id="connectBtn" class="btn btn-connect" type="button">
+        <span id="connectLabel">Hubungkan Perangkat</span>
       </button>
 
       <div class="action-grid">
-        <button id="btnRing" class="btn-ring" disabled>
-          <span>🔊 Bunyikan</span>
+        <button id="ringBtn" class="btn btn-ring" type="button" disabled>
+          <span>Bunyikan</span>
         </button>
-        <button id="btnStop" class="btn-stop" disabled>
-          <span>🔇 Matikan</span>
+
+        <button id="stopBtn" class="btn btn-stop" type="button" disabled>
+          <span>Matikan</span>
         </button>
       </div>
     </div>
 
-    <div class="options-row">
+    <div class="options-bar">
       <label class="toggle-label">
         <input type="checkbox" id="autoStopToggle" checked />
-        <span>Auto-stop bunyi (15 detik)</span>
+        <span>Auto-stop (15 dtk)</span>
       </label>
-      <span id="deviceInfo">Belum tersambung</span>
     </div>
 
-    <div id="logBox" class="log-box">Siap menghubungkan ke Echotag...</div>
+    <div id="logBox" class="log-box">Siap menghubungkan ke EchoTag...</div>
+
+    <p class="hint-text">
+      EchoTag membantu menemukan barang kesayangan lewat sinyal suara dari perangkat pintar Anda.
+    </p>
   </main>
 
   <script>
@@ -281,19 +378,23 @@
     const SERVICE_UUID = "4fafc201-1fb5-459e-8fcc-c5c9c331914b";
     const CHAR_UUID    = "beb5483e-36e1-4688-b7f5-ea07361b26a8";
 
-    let device = null;
-    let characteristic = null;
+    let bluetoothDevice = null;
+    let writeCharacteristic = null;
     let autoStopTimer = null;
 
-    const statusPill = document.getElementById("statusPill");
-    const statusText = document.getElementById("statusText");
-    const deviceInfo = document.getElementById("deviceInfo");
-    const logBox = document.getElementById("logBox");
-    const btnConnect = document.getElementById("btnConnect");
+    const connectBtn = document.getElementById("connectBtn");
     const connectLabel = document.getElementById("connectLabel");
-    const btnRing = document.getElementById("btnRing");
-    const btnStop = document.getElementById("btnStop");
+    const ringBtn = document.getElementById("ringBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const statusBadge = document.getElementById("statusBadge");
+    const deviceTitle = document.getElementById("deviceTitle");
+    const deviceDesc = document.getElementById("deviceDesc");
+    const connModeText = document.getElementById("connModeText");
+    const deviceInfo = document.getElementById("deviceInfo");
+    const radarPulse = document.getElementById("radarPulse");
+    const tagIconCircle = document.getElementById("tagIconCircle");
     const autoStopToggle = document.getElementById("autoStopToggle");
+    const logBox = document.getElementById("logBox");
 
     function setLog(msg) {
       const now = new Date().toLocaleTimeString("id-ID", { hour12: false });
@@ -307,40 +408,60 @@
       }
     }
 
-    function updateState(state, detail = "") {
-      btnRing.disabled = state === "disconnected";
-      btnStop.disabled = state === "disconnected";
+    function setVisualRinging(active) {
+      radarPulse.style.display = active ? "block" : "none";
+      tagIconCircle.classList.toggle("ringing", active);
+    }
+
+    function updateUiState(state, name = DEVICE_NAME) {
+      const isConnected = state === "connected" || state === "ringing";
+      ringBtn.disabled = !isConnected;
+      stopBtn.disabled = !isConnected;
 
       if (state === "disconnected") {
         clearAutoStop();
-        statusPill.className = "status-pill";
-        statusText.textContent = "Terputus";
-        connectLabel.textContent = "Hubungkan BLE";
-        btnConnect.classList.remove("is-connected");
+        setVisualRinging(false);
+        statusBadge.className = "status-pill";
+        statusBadge.textContent = "Terputus";
+        connectLabel.textContent = "Hubungkan Perangkat";
+        connectBtn.classList.remove("is-connected");
+        deviceTitle.textContent = "EchoTag Finder";
+        deviceDesc.textContent = "Siap terhubung via Bluetooth";
+        connModeText.textContent = "BLE / GATT";
         deviceInfo.textContent = "Belum tersambung";
       } else if (state === "connected") {
-        statusPill.className = "status-pill connected";
-        statusText.textContent = "Terhubung";
+        setVisualRinging(false);
+        statusBadge.className = "status-pill connected";
+        statusBadge.textContent = "Terhubung";
         connectLabel.textContent = "Putuskan Koneksi";
-        btnConnect.classList.add("is-connected");
-        deviceInfo.textContent = detail || DEVICE_NAME;
+        connectBtn.classList.add("is-connected");
+        deviceTitle.textContent = name;
+        deviceDesc.textContent = "Tersambung & siap dipanggil";
+        connModeText.textContent = "Aktif";
+        deviceInfo.textContent = name;
       } else if (state === "ringing") {
-        statusPill.className = "status-pill ringing";
-        statusText.textContent = "Berbunyi";
+        setVisualRinging(true);
+        statusBadge.className = "status-pill ringing";
+        statusBadge.textContent = "Berbunyi";
         connectLabel.textContent = "Putuskan Koneksi";
-        btnConnect.classList.add("is-connected");
+        connectBtn.classList.add("is-connected");
+        deviceTitle.textContent = name;
+        deviceDesc.textContent = "Sedang memanggil EchoTag...";
+        connModeText.textContent = "Aktif";
+        deviceInfo.textContent = name;
       }
     }
 
     async function sendCommand(cmd) {
-      if (!characteristic) return;
+      if (!writeCharacteristic) return;
       try {
-        await characteristic.writeValue(new TextEncoder().encode(cmd));
+        await writeCharacteristic.writeValue(new TextEncoder().encode(cmd));
         clearAutoStop();
 
+        const currentName = bluetoothDevice?.name || DEVICE_NAME;
         if (cmd === "1") {
-          updateState("ringing", device?.name || DEVICE_NAME);
-          setLog("Perintah '1' dikirim → Buzzer menyala.");
+          updateUiState("ringing", currentName);
+          setLog("EchoTag berhasil dinyalakan");
 
           if (autoStopToggle.checked) {
             autoStopTimer = setTimeout(() => {
@@ -348,55 +469,70 @@
             }, 15000);
           }
         } else {
-          updateState("connected", device?.name || DEVICE_NAME);
-          setLog("Perintah '0' dikirim → Buzzer dimatikan.");
+          updateUiState("connected", currentName);
+          setLog("EchoTag berhasil dimatikan");
         }
-      } catch (err) {
-        setLog(`Gagal mengirim perintah: ${err.message}`);
+      } catch (error) {
+        console.error(error);
+        setLog(`Gagal mengirim perintah: ${error.message}`);
       }
     }
 
-    btnConnect.addEventListener("click", async () => {
+    connectBtn.addEventListener("click", async () => {
       try {
-        if (device && device.gatt.connected) {
-          device.gatt.disconnect();
-          updateState("disconnected");
+        if (bluetoothDevice && bluetoothDevice.gatt.connected) {
+          bluetoothDevice.gatt.disconnect();
+          writeCharacteristic = null;
+          updateUiState("disconnected");
           setLog("Koneksi BLE diputuskan.");
           return;
         }
 
         if (!navigator.bluetooth) {
-          setLog("Browser tidak mendukung Web Bluetooth. Gunakan Google Chrome.");
+          setLog("Browser tidak mendukung Web Bluetooth. Gunakan Chrome.");
           return;
         }
 
+        deviceDesc.textContent = "Mencari perangkat EchoTag...";
         setLog("Membuka pemindai BLE...");
-        device = await navigator.bluetooth.requestDevice({
+
+        bluetoothDevice = await navigator.bluetooth.requestDevice({
           filters: [{ name: DEVICE_NAME }],
           optionalServices: [SERVICE_UUID]
         });
 
-        device.addEventListener("gattserverdisconnected", () => {
-          characteristic = null;
-          updateState("disconnected");
+        bluetoothDevice.addEventListener("gattserverdisconnected", () => {
+          writeCharacteristic = null;
+          updateUiState("disconnected");
           setLog("Perangkat BLE terputus.");
         });
 
-        setLog(`Menghubungkan ke ${device.name || DEVICE_NAME}...`);
-        const server = await device.gatt.connect();
+        deviceDesc.textContent = "Menghubungkan ke GATT...";
+        setLog(`Menghubungkan ke ${bluetoothDevice.name || DEVICE_NAME}...`);
+        const server = await bluetoothDevice.gatt.connect();
         const service = await server.getPrimaryService(SERVICE_UUID);
-        characteristic = await service.getCharacteristic(CHAR_UUID);
+        writeCharacteristic = await service.getCharacteristic(CHAR_UUID);
 
-        updateState("connected", device.name || DEVICE_NAME);
-        setLog(`Terhubung ke ${device.name || DEVICE_NAME}. Siap digunakan!`);
-      } catch (err) {
-        updateState("disconnected");
-        setLog(`Info: ${err.message}`);
+        const activeName = bluetoothDevice.name || DEVICE_NAME;
+        updateUiState("connected", activeName);
+        setLog(`Terhubung ke ${activeName}. Siap digunakan!`);
+      } catch (error) {
+        console.error(error);
+        updateUiState("disconnected");
+        setLog(`Info: ${error.message}`);
       }
     });
 
-    btnRing.addEventListener("click", () => sendCommand("1"));
-    btnStop.addEventListener("click", () => sendCommand("0"));
+    ringBtn.addEventListener("click", () => sendCommand("1"));
+    stopBtn.addEventListener("click", () => sendCommand("0"));
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .then((reg) => console.log("Service Worker terdaftar:", reg.scope))
+          .catch((err) => console.error("Registrasi SW gagal:", err));
+      });
+    }
   </script>
 </body>
 </html>
