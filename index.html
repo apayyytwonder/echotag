@@ -178,35 +178,6 @@
       color: rgba(248, 243, 234, 0.84);
     }
 
-    .meta-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .mini-box {
-      background-color: var(--bg-cream);
-      border: 1.5px solid rgba(92, 31, 46, 0.2);
-      border-radius: 18px;
-      padding: 10px 12px;
-      text-align: left;
-    }
-
-    .mini-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-muted);
-      margin-bottom: 2px;
-    }
-
-    .mini-val {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--ink-dark);
-    }
-
     .controls-group {
       display: flex;
       flex-direction: column;
@@ -332,17 +303,6 @@
       <p id="deviceDesc" class="device-sub">Siap terhubung via Bluetooth</p>
     </section>
 
-    <div class="meta-row">
-      <div class="mini-box">
-        <div class="mini-label">Koneksi</div>
-        <div id="connModeText" class="mini-val">BLE / GATT</div>
-      </div>
-      <div class="mini-box">
-        <div class="mini-label">Perangkat</div>
-        <div id="deviceInfo" class="mini-val">Belum tersambung</div>
-      </div>
-    </div>
-
     <div class="controls-group">
       <button id="connectBtn" class="btn btn-connect" type="button">
         <span id="connectLabel">Hubungkan Perangkat</span>
@@ -389,8 +349,6 @@
     const statusBadge = document.getElementById("statusBadge");
     const deviceTitle = document.getElementById("deviceTitle");
     const deviceDesc = document.getElementById("deviceDesc");
-    const connModeText = document.getElementById("connModeText");
-    const deviceInfo = document.getElementById("deviceInfo");
     const radarPulse = document.getElementById("radarPulse");
     const tagIconCircle = document.getElementById("tagIconCircle");
     const autoStopToggle = document.getElementById("autoStopToggle");
@@ -427,8 +385,6 @@
         connectBtn.classList.remove("is-connected");
         deviceTitle.textContent = "EchoTag Finder";
         deviceDesc.textContent = "Siap terhubung via Bluetooth";
-        connModeText.textContent = "BLE / GATT";
-        deviceInfo.textContent = "Belum tersambung";
       } else if (state === "connected") {
         setVisualRinging(false);
         statusBadge.className = "status-pill connected";
@@ -437,8 +393,6 @@
         connectBtn.classList.add("is-connected");
         deviceTitle.textContent = name;
         deviceDesc.textContent = "Tersambung & siap dipanggil";
-        connModeText.textContent = "Aktif";
-        deviceInfo.textContent = name;
       } else if (state === "ringing") {
         setVisualRinging(true);
         statusBadge.className = "status-pill ringing";
@@ -447,8 +401,6 @@
         connectBtn.classList.add("is-connected");
         deviceTitle.textContent = name;
         deviceDesc.textContent = "Sedang memanggil EchoTag...";
-        connModeText.textContent = "Aktif";
-        deviceInfo.textContent = name;
       }
     }
 
